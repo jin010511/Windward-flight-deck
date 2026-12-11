@@ -1,0 +1,77 @@
+{
+  "brand": "Grayhaven Airspace Office",
+  "networks": [
+    {
+      "name": "grayhaven_airspace",
+      "front_man": "airspace_officer",
+      "hocon": "./grayhaven_airspace.network.json",
+      "description": "Publishes sample airspace notices for the Grayhaven coast and answers whether a zone is open for a time window.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Is GH-04 open on Saturday afternoon?",
+        "Which notices apply to GH-01 on a Tuesday morning?",
+        "Is the training area closed today between 13:00 and 15:00?",
+        "Can you clear a flight for me right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This office calls no other site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "grayhaven_airspace",
+    "front_man": "airspace_officer",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e5561"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "grayhaven_airspace",
+        "front_man": "airspace_officer",
+        "aliases": [
+          "grayhaven_airspace",
+          "airspace_officer"
+        ],
+        "url": "grayhaven_airspace"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_airspace_office_state",
+      "get_airspace_status"
+    ]
+  }
+}

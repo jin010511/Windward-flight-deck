@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "grayhaven_airspace"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "grayhaven_airspace",
+      "front_man": "airspace_officer",
+      "aliases": [
+        "grayhaven_airspace",
+        "airspace_officer"
+      ],
+      "url": "grayhaven_airspace"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

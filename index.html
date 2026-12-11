@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windward Flight Deck — drone flight clearance on the open agentic web</title>
+<meta name="description" content="Plan a drone flight over the Grayhaven coast, run the site's own go/no-go rules, and ask a separate airspace office agent site before filing. A static open agentic website.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the flight console</a>
+
+<header class="site-header">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M4 26c8-2 12-8 16-18 4 10 8 16 16 18-9 1-13 4-16 8-3-4-7-7-16-8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="20" cy="20" r="2.4" fill="currentColor"/>
+    </svg>
+    <div>
+      <p class="brand-name">Windward Flight Deck</p>
+      <p class="brand-sub">Grayhaven Coast · sample operations site</p>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Page sections">
+    <a href="#console">Console</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#inspector">Trace</a>
+    <a href="#assistant">Assistant</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Open agentic website · static bundle · bring your own model key</p>
+      <h1>Clear a survey flight without opening a spreadsheet.</h1>
+      <p class="lede">
+        Windward Aerial Survey plans drone work over the Grayhaven coast. This page runs the
+        operator's own go/no-go rules, reads a sample forecast, and files a clearance — and its
+        assistant can do the same things by talking to you, in your browser, on your own model key.
+      </p>
+      <p class="dataset-banner" role="note">
+        <strong>Sample data only.</strong> Zones, aircraft, crew, weather and notices here are
+        synthetic and deterministic. Nothing on this page is real airspace or weather information,
+        and it must not be used to plan a real flight.
+      </p>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Site files</dt><dd>HTML · CSS · ES modules</dd></div>
+      <div><dt>Agent</dt><dd>JSON network, browser runtime</dd></div>
+      <div><dt>Model</dt><dd>Visitor's router and key</dd></div>
+      <div><dt>Peer site</dt><dd>Grayhaven Airspace Office</dd></div>
+    </dl>
+  </section>
+
+  <section class="console" id="console" aria-labelledby="console-title">
+    <div class="map-panel">
+      <div class="panel-head">
+        <h2 id="console-title">Airspace map</h2>
+        <p class="hint">Pick a zone to plan in it.</p>
+      </div>
+      <svg id="zone-map" class="zone-map" viewBox="0 0 600 420" role="img"
+           aria-label="Map of the five Grayhaven sample zones over a coastline">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#dce9ec"/>
+            <stop offset="1" stop-color="#c2d7dc"/>
+          </linearGradient>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0v40" fill="none" stroke="#8fa9ad" stroke-width="0.6" opacity="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="420" fill="url(#sea)"/>
+        <rect width="600" height="420" fill="url(#grid)"/>
+        <path d="M0 250c70-26 120-6 168-26 52-22 66-58 118-64 54-6 66 26 118 22 64-4 118-42 196-24v262H0Z"
+              fill="#e9e2cf" stroke="#b9ae93" stroke-width="1.5"/>
+        <path d="M40 420c60-40 120-52 170-70 56-20 96-44 150-46 46-2 84 16 150 10 34-3 62-12 90-22"
+              fill="none" stroke="#8fb0b6" stroke-width="2" stroke-dasharray="6 5" opacity="0.8"/>
+        <g id="map-GH-02" class="zone" data-zone="GH-02" role="button" tabindex="0" aria-pressed="false" aria-label="GH-02 North Cliff Reserve">
+          <circle class="zone-shape zone-leaf" cx="135" cy="95" r="58"/>
+          <text x="135" y="92" text-anchor="middle">GH-02</text>
+          <text x="135" y="106" text-anchor="middle" class="zone-small">Cliff Reserve</text>
+        </g>
+        <g id="map-GH-03" class="zone" data-zone="GH-03" role="button" tabindex="0" aria-pressed="false" aria-label="GH-03 Old Quarry">
+          <circle class="zone-shape zone-leaf" cx="400" cy="110" r="54"/>
+          <text x="400" y="107" text-anchor="middle">GH-03</text>
+          <text x="400" y="121" text-anchor="middle" class="zone-small">Old Quarry</text>
+        </g>
+        <g id="map-GH-01" class="zone" data-zone="GH-01" role="button" tabindex="0" aria-pressed="true" aria-label="GH-01 Harbor Approach, controlled aerodrome ring">
+          <circle class="zone-shape" cx="250" cy="200" r="76"/>
+          <circle cx="250" cy="200" r="14" fill="none" stroke="#12333a" stroke-width="1.2" opacity="0.5"/>
+          <path d="M250 182v-16M232 200h-16M268 200h16M250 218v16" stroke="#12333a" stroke-width="1.2" opacity="0.5"/>
+          <text x="250" y="197" text-anchor="middle">GH-01</text>
+          <text x="250" y="211" text-anchor="middle" class="zone-small">Harbor Approach</text>
+        </g>
+        <g id="map-GH-04" class="zone" data-zone="GH-04" role="button" tabindex="0" aria-pressed="false" aria-label="GH-04 Pier District, populated area">
+          <circle class="zone-shape zone-leaf" cx="300" cy="335" r="60"/>
+          <path d="M258 348h84M266 334v28M292 334v28M318 334v28M334 334v28" stroke="#12333a" stroke-width="1" opacity="0.4"/>
+          <text x="300" y="330" text-anchor="middle">GH-04</text>
+          <text x="300" y="344" text-anchor="middle" class="zone-small">Pier District</text>
+        </g>
+        <g id="map-GH-05" class="zone" data-zone="GH-05" role="button" tabindex="0" aria-pressed="false" aria-label="GH-05 Turbine Ridge, industrial buffer">
+          <circle class="zone-shape zone-leaf" cx="470" cy="290" r="54"/>
+          <path d="M470 290l-16-20M470 290l18-12M470 290l4 22" stroke="#12333a" stroke-width="1.2" opacity="0.45"/>
+          <text x="470" y="287" text-anchor="middle">GH-05</text>
+          <text x="470" y="301" text-anchor="middle" class="zone-small">Turbine Ridge</text>
+        </g>
+        <g class="map-labels" aria-hidden="true">
+          <text x="34" y="52" class="map-water">GRAYHAVEN BIGHT</text>
+          <text x="452" y="392" class="map-land">quarry road</text>
+          <text x="62" y="330" class="map-land">harbour wall</text>
+        </g>
+      </svg>
+      <ul id="zone-legend" class="zone-legend" aria-label="Zone list">
+        <li><span class="dot" style="background:#16707f"></span><span><strong>GH-01 Harbor Approach</strong> · controlled ring · 60 m · tower notice 24 h · BVLOS</span></li>
+        <li><span class="dot" style="background:#16707f"></span><span><strong>GH-02 North Cliff Reserve</strong> · closed 1 Apr–30 Jun · 120 m · VLOS</span></li>
+        <li><span class="dot" style="background:#16707f"></span><span><strong>GH-03 Old Quarry</strong> · open all year · 120 m · no notice · VLOS</span></li>
+        <li><span class="dot" style="background:#16707f"></span><span><strong>GH-04 Pier District</strong> · 30 m ceiling · no weekend take-off 11:00–19:00 · BVLOS</span></li>
+        <li><span class="dot" style="background:#16707f"></span><span><strong>GH-05 Turbine Ridge</strong> · 90 m ceiling · stay clear of the turbine line · BVLOS</span></li>
+      </ul>
+    </div>
+
+    <form id="plan-form" class="planner" novalidate>
+      <div class="panel-head">
+        <h2>Flight planner</h2>
+        <p class="hint">The same function the assistant calls.</p>
+      </div>
+
+      <div class="field">
+        <label for="plan-zoneId">Zone</label>
+        <select id="plan-zoneId" name="zoneId" required></select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="plan-date">Date</label>
+          <input id="plan-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="plan-start">Start (24 h)</label>
+          <input id="plan-start" name="start" type="time" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="plan-durationMin">Flight minutes</label>
+          <input id="plan-durationMin" name="durationMin" type="number" min="5" max="120" step="5" required>
+        </div>
+        <div class="field">
+          <label for="plan-altitudeM">Planned altitude (m)</label>
+          <input id="plan-altitudeM" name="altitudeM" type="number" min="5" max="120" step="5" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="plan-droneId">Aircraft</label>
+        <select id="plan-droneId" name="droneId" required></select>
+      </div>
+      <div class="field">
+        <label for="plan-pilotId">Pilot</label>
+        <select id="plan-pilotId" name="pilotId" required></select>
+      </div>
+      <div class="field">
+        <label for="plan-mission">Mission</label>
+        <select id="plan-mission" name="mission" required></select>
+      </div>
+
+      <div class="actions">
+        <button id="evaluate-button" class="button" type="button">Run the check</button>
+        <button id="clear-button" class="button button-primary" type="submit">Request clearance</button>
+      </div>
+      <p id="plan-message" class="plan-message" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="results" aria-label="Check results">
+    <article class="panel verdict-panel" id="verdict-panel" aria-live="polite">
+      <div class="verdict-head">
+        <div>
+          <p class="eyebrow">Go / no-go</p>
+          <p class="verdict" id="verdict-label">Not checked yet</p>
+          <p class="verdict-detail" id="verdict-detail">Run the check to read the forecast window and the site's rules.</p>
+        </div>
+        <div class="score" id="verdict-score" aria-hidden="true"><span>–</span><small>score</small></div>
+      </div>
+      <div class="verdict-summary" id="verdict-summary"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Rule checks</h2>
+        <p class="hint" id="check-source">Waiting for a plan.</p>
+      </div>
+      <ul class="check-list" id="check-list"></ul>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Sample forecast</h2>
+        <p class="hint" id="weather-source">Synthetic, deterministic.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="weather-table">
+          <caption class="visually-hidden">Hourly sample forecast for the selected zone and date</caption>
+          <thead><tr><th scope="col">Hour</th><th scope="col">Wind</th><th scope="col">Gust</th><th scope="col">Vis</th><th scope="col">Rain</th><th scope="col">Temp</th></tr></thead>
+          <tbody id="weather-rows"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="weather-note"></p>
+    </article>
+
+    <article class="panel" id="clearance-panel">
+      <div class="panel-head">
+        <h2>Clearances</h2>
+        <p class="hint">Held in this tab only; the site has no server.</p>
+      </div>
+      <p class="empty" id="clearance-empty">No clearance requested in this tab yet.</p>
+      <div id="clearance-latest"></div>
+      <ul class="clearance-history" id="clearance-history"></ul>
+      <p class="peer-note">
+        Airspace notices come from a separate agent site:
+        <a href="airspace-office/index.html">Grayhaven Airspace Office</a>. The assistant asks it,
+        after you agree, before it files a clearance.
+      </p>
+    </article>
+  </section>
+
+  <section class="panel how-it-works" id="how-it-works" aria-labelledby="how-title">
+    <div class="panel-head">
+      <h2 id="how-title">What makes this an open agentic website</h2>
+      <p class="hint">Every part below is a public file in this bundle.</p>
+    </div>
+    <ol class="how-list">
+      <li>
+        <h3>A public JSON manifest</h3>
+        <p><a href="agent-manifest.json"><code>agent-manifest.json</code></a> names the network, its front
+        agent and the resolved network file, plus the model router, the peer policy and the site actions.</p>
+      </li>
+      <li>
+        <h3>A data-only agent network</h3>
+        <p><a href="windward_flight_deck.network.json"><code>windward_flight_deck.network.json</code></a> is the
+        Neuro SAN network — two agents, their instructions and their tools — serialized as plain JSON.</p>
+      </li>
+      <li>
+        <h3>A browser runtime</h3>
+        <p><code>runtime/</code> loads, validates and runs the network in this tab. No agent server, no build step
+        at run time.</p>
+      </li>
+      <li>
+        <h3>Site actions, not a chatbot skin</h3>
+        <p>The site registers four actions — read state, evaluate a plan, fill the planner, file a clearance.
+        The model can call only those, with arguments the runtime validates, and the clearance asks you first.</p>
+      </li>
+      <li>
+        <h3>Your model, your key</h3>
+        <p>Open <strong>AI model settings</strong> in the assistant and paste a key from a supported router.
+        The key stays in this browser and goes only to that router.</p>
+      </li>
+      <li>
+        <h3>A second agent site</h3>
+        <p>The airspace office publishes its own manifest and network. This site asks it for a notice
+        check; its answer comes back as data, and the trace below shows the hop.</p>
+      </li>
+    </ol>
+    <p class="spec-line">
+      Built to the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Minimum Viable Specification for a Worldwide Agentic Web</a>
+      (MVP Profile 0.3). The conformance mapping is in <code>docs/CONFORMANCE.md</code>.
+    </p>
+  </section>
+
+  <section class="panel inspector" id="inspector" aria-labelledby="trace-title">
+    <div class="panel-head">
+      <h2 id="trace-title">Live execution trace</h2>
+      <p class="hint">Every model call, tool call, action receipt and peer hop this tab makes.</p>
+    </div>
+    <div class="inspector-controls">
+      <button id="trace-pause" class="button button-small" type="button" aria-pressed="false">Pause</button>
+      <button id="trace-clear" class="button button-small" type="button">Clear</button>
+      <button id="trace-export" class="button button-small" type="button">Export JSON</button>
+      <span class="trace-count" id="trace-count">0 events</span>
+    </div>
+    <ol class="trace-log" id="trace-log"></ol>
+    <p class="trace-note">The trace is read-only and never includes keys. Payloads stay in the runtime's own log;
+    this panel shows the boundaries: compile, model, agent, tool, action receipt and remote call.</p>
+  </section>
+
+  <section class="panel assistant-panel" id="assistant" aria-labelledby="assistant-title">
+    <div class="panel-head">
+      <h2 id="assistant-title">Flight desk assistant</h2>
+      <p class="hint">Runs in this browser, on the key you choose.</p>
+    </div>
+    <p class="assistant-intro">
+      Ask it to check a window, compare two aircraft, or file the clearance. It reads the same page data
+      and calls the same functions as the buttons above, and it asks the airspace office before filing.
+      Its messages and the page data it reads go to your model provider.
+    </p>
+    <div id="agent-app" class="agent-app" data-network="windward_flight_deck">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+    <p id="assistant-status" class="assistant-status" role="status">Loading the assistant…</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Windward Aerial Survey is a fictional operator. Sample data, no real airspace, no real clearances.</p>
+  <p><a href="README.md">README</a> · <a href="docs/CONFORMANCE.md">Conformance</a> · <a href="airspace-office/index.html">Airspace office</a> · <a href="LICENSE">MIT licence</a></p>
+</footer>
+
+<script type="module" src="js/boot.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

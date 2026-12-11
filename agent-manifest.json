@@ -1,0 +1,84 @@
+{
+  "brand": "Windward Flight Deck Assistant",
+  "networks": [
+    {
+      "name": "windward_flight_deck",
+      "front_man": "flight_deck_assistant",
+      "hocon": "./windward_flight_deck.network.json",
+      "description": "Check a drone flight window on the Grayhaven coast against the operator's rules and sample forecast, fill the planner, and file a demo clearance.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Which zone can I fly tomorrow morning, and what does the check say?",
+        "Check a 30 minute survey with the Petrel X2 at Old Quarry tomorrow at 10:00, 80 m up.",
+        "Fill the planner with Harbor Approach on Saturday at 14:00 for 20 minutes and show me the cautions.",
+        "Is the Pier District open on Saturday afternoon?",
+        "File that clearance for me.",
+        "Can you book a real tower slot and email me the approval?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Grayhaven Airspace Office in allowed_peers, after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "windward_flight_deck",
+    "front_man": "flight_deck_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e5561"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "windward_flight_deck",
+        "front_man": "flight_deck_assistant",
+        "aliases": [
+          "windward_flight_deck",
+          "flight_deck_assistant"
+        ],
+        "url": "windward_flight_deck"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_flight_deck_state",
+      "get_public_brief",
+      "evaluate_flight",
+      "fill_flight_plan",
+      "request_clearance"
+    ]
+  }
+}

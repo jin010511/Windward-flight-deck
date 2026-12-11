@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grayhaven Airspace Office — sample notices for the coast</title>
+<meta name="description" content="A separate open agentic website that publishes sample airspace notices for the Grayhaven coast, with a browser agent other agent sites can ask.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="office.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M20 5v30M5 20h30" stroke="currentColor" stroke-width="1.4" opacity="0.6"/>
+      <circle cx="20" cy="20" r="4" fill="currentColor"/>
+    </svg>
+    <div>
+      <p class="brand-name">Grayhaven Airspace Office</p>
+      <p class="brand-sub">Grayhaven Coast · sample notice office</p>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Page sections">
+    <a href="#roster">Notices</a>
+    <a href="#assistant">Assistant</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">A second agentic website · its own manifest and network</p>
+      <h1>Airspace notices, published as data.</h1>
+      <p class="lede">
+        The Grayhaven Airspace Office publishes the sample notices that apply over the coast.
+        Pilots read them here, and another agent site can ask this one whether a zone is open
+        for a window. The office runs its own browser agent; Windward Flight Deck calls it.
+      </p>
+      <p class="dataset-banner" role="note">
+        <strong>Sample data only.</strong> The roster and every answer are synthetic and
+        deterministic, for a demonstration of linked agent sites. This is not a real NOTAM service.
+      </p>
+    </div>
+    <dl class="hero-facts">
+      <div><dt>Network</dt><dd>grayhaven_airspace</dd></div>
+      <div><dt>Shared read</dt><dd>get_airspace_status</dd></div>
+      <div><dt>Callers</dt><dd>Any agent site</dd></div>
+      <div><dt>Hosting</dt><dd>Static, this folder</dd></div>
+    </dl>
+  </section>
+
+  <section class="console">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Check a window</h2>
+        <p class="hint" id="office-today">Today</p>
+      </div>
+      <form id="office-form" novalidate>
+        <div class="field">
+          <label for="office-zoneId">Zone</label>
+          <select id="office-zoneId" name="zoneId" required></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="office-date">Date</label>
+            <input id="office-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="office-start">Start (24 h)</label>
+            <input id="office-start" name="start" type="time" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="office-durationMin">Window minutes</label>
+          <input id="office-durationMin" name="durationMin" type="number" min="5" max="240" step="5" required>
+        </div>
+        <div class="actions">
+          <button id="office-check" class="button button-primary" type="submit">Check this window</button>
+        </div>
+        <p id="office-message" class="plan-message" role="status" aria-live="polite"></p>
+      </form>
+      <div id="office-result" class="office-result" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" id="roster">
+      <div class="panel-head">
+        <h2>Standing notices</h2>
+        <p class="hint">The same list an agent reads.</p>
+      </div>
+      <ul id="office-roster" class="notice-roster"></ul>
+      <p class="hint">
+        This site publishes <a href="agent-manifest.json"><code>agent-manifest.json</code></a> and
+        <a href="grayhaven_airspace.network.json"><code>grayhaven_airspace.network.json</code></a>.
+        Its shared read is the same function its own form calls.
+      </p>
+    </div>
+  </section>
+
+  <section class="panel assistant-panel" id="assistant" aria-labelledby="assistant-title">
+    <div class="panel-head">
+      <h2 id="assistant-title">Ask the airspace office</h2>
+      <p class="hint">Runs here, on the key you choose.</p>
+    </div>
+    <p class="assistant-intro">
+      Ask whether a zone is open for a window, or what a standing notice closes. The office's
+      agent reads the same roster as the table above; a calling site runs this network in its own
+      visitor's browser.
+    </p>
+    <div id="agent-app" data-network="grayhaven_airspace">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+    <p id="assistant-status" class="assistant-status" role="status">Loading the assistant…</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Grayhaven Airspace Office is fictional. Sample notices only; not for real flight.</p>
+  <p><a href="README.md">README</a> · called by Windward Flight Deck · MIT licence</p>
+</footer>
+
+<script type="module" src="js/boot.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "grayhaven_airspace",
+  "front_man": "airspace_officer",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

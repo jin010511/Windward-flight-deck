@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "windward_flight_deck",
+      "front_man": "flight_deck_assistant",
+      "aliases": [
+        "windward_flight_deck",
+        "flight_deck_assistant"
+      ],
+      "url": "windward_flight_deck"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
