@@ -50,11 +50,15 @@ def node_binary() -> str:
 
 
 def current_peer_url() -> str:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    for origin in manifest.get("allowed_peers", []):
-        # The local demo is the only peer this bundle ships with.
-        return f"{origin.rstrip('/')}/{PEER_NETWORK}"
-    return LOCAL_PEER
+    """The peer URL the network currently names, read from the HOCON itself.
+
+    The manifest's allowed_peers is an origin, which is not enough to rebuild a URL that
+    sits under a subpath, so the HOCON's link_labels key is the source of truth.
+    """
+    match = re.search(r'"(https?://[^"]+/' + re.escape(PEER_NETWORK) + r')"', HOCON.read_text(encoding="utf-8"))
+    if not match:
+        raise SystemExit(f"{HOCON.name} names no partner URL ending in /{PEER_NETWORK}")
+    return match.group(1)
 
 
 def validate(url: str) -> str:
