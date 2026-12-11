@@ -21,6 +21,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
@@ -217,7 +218,8 @@ def test_manifest_allows_the_peer_origin():
     manifest = read_json(ROOT / "agent-manifest.json")
     network = read_json(ROOT / f"{NETWORK}.network.json")
     partner = network["tools"][1]["tools"][0]
-    origin = str(partner).rsplit("/", 1)[0]
+    parsed = urlparse(str(partner))
+    origin = f"{parsed.scheme}://{parsed.netloc}"
     assert origin in manifest["allowed_peers"]
     assert manifest["peer_policy"]["mode"] == "closed", (
         "Keep the peer policy closed: the runtime then contacts only the listed origins."

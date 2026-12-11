@@ -159,7 +159,13 @@ class SiteTest {
     assert.ok(briefer.instructions.includes("Partner tools ask another site's assistant"));
     assert.ok(briefer.tools.some((ref) => String(ref).includes("grayhaven_airspace")));
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
-    assert.ok(loaded.manifest.allowed_peers.includes("http://localhost:8081"));
+    // Whatever address the deployment uses, the peer's origin must be the one allowed.
+    const partnerRef = briefer.tools.find((ref) => String(ref).includes("grayhaven_airspace"));
+    const partnerOrigin = new URL(String(partnerRef)).origin;
+    assert.ok(
+      loaded.manifest.allowed_peers.includes(partnerOrigin),
+      `allowed_peers must list ${partnerOrigin}`,
+    );
   }
 
   static async testActionsMatchManifest() {

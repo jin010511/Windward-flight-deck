@@ -72,6 +72,12 @@ def validate(url: str) -> str:
     return url.rstrip("/")
 
 
+def tool_name(url: str) -> str:
+    """The name the runtime gives a partner tool: the URL's path, made safe."""
+    path = urlparse(url).path.strip("/")
+    return re.sub(r"[^A-Za-z0-9_]", "_", path)
+
+
 def rewrite(peer_url: str) -> list[str]:
     old = current_peer_url()
     changes = []
@@ -80,6 +86,14 @@ def rewrite(peer_url: str) -> list[str]:
     if old not in text:
         raise SystemExit(f"{HOCON} does not mention {old}; edit the file by hand")
     text = text.replace(old, peer_url)
+    old_name = tool_name(old)
+    new_name = tool_name(peer_url)
+    if old_name != new_name:
+        # The runtime names a partner tool after its whole path, so a subpath deployment
+        # changes the name the briefer's instructions must use. Replace the bare name only:
+        # a URL that now contains it must stay untouched.
+        text = re.sub(rf"(?<![/\w]){re.escape(old_name)}(?![\w])", new_name, text)
+        changes.append(f"{HOCON.name}: partner tool name -> {new_name}")
     HOCON.write_text(text, encoding="utf-8")
     changes.append(f"{HOCON.name}: partner URL -> {peer_url}")
 
