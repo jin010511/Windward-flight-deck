@@ -2,9 +2,9 @@
 .office-result { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
 .office-result:empty { display: none; }
 .status-line { font-family: var(--mono); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em; }
-.status-line[data-status="open"] { color: var(--teal-deep); }
-.status-line[data-status="restricted"] { color: var(--amber); }
-.status-line[data-status="closed"] { color: var(--brick); }
+.status-line[data-status="open"] { color: var(--ok-ink); }
+.status-line[data-status="restricted"] { color: var(--warn-ink); }
+.status-line[data-status="closed"] { color: var(--danger-ink); }
 .notice-line { font-size: 0.9rem; color: var(--ink-soft); margin: 4px 0 0; }
 .notice-roster { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.88rem; }
-.notice-roster li { padding: 8px 10px; border-left: 3px solid var(--line-strong); background: #fbf8f0; border-radius: 0 8px 8px 0; color: var(--ink-soft); }
+.notice-roster li { padding: 8px 10px; border-left: 3px solid var(--accent); background: #f8fafc; border-radius: 0 8px 8px 0; color: var(--ink-soft); }
