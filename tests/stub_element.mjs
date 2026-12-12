@@ -9,6 +9,43 @@
  * "elements" when page code reads form.elements or calls form.reset(). reset() restores
  * defaultValue and defaultChecked, so set those too when they are not empty.
  */
+
+/** The class list a page script toggles on an element, without a real DOM. */
+export class StubClassList {
+  constructor() {
+    this.names = new Set();
+  }
+
+  /** Add names. */
+  add(...names) {
+    for (const name of names) this.names.add(name);
+  }
+
+  /** Remove names. */
+  remove(...names) {
+    for (const name of names) this.names.delete(name);
+  }
+
+  /**
+   * Flip a name, or set it when a second argument says which way.
+   *
+   * :param name: The class name.
+   * :param force: true to add, false to remove, undefined to flip.
+   * :return: Whether the name is now present.
+   */
+  toggle(name, force) {
+    const on = force === undefined ? !this.names.has(name) : Boolean(force);
+    if (on) this.names.add(name);
+    else this.names.delete(name);
+    return on;
+  }
+
+  /** Say whether a name is present. */
+  contains(name) {
+    return this.names.has(name);
+  }
+}
+
 export class StubElement {
   /**
    * Create an element.
@@ -22,6 +59,7 @@ export class StubElement {
     this.handlers = {};
     this.dataset = {};
     this.style = {};
+    this.classList = new StubClassList();
     this.textContent = "";
     this.value = "";
     this.hidden = false;

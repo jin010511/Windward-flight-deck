@@ -130,7 +130,7 @@ def free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def wait_for(url: str, process: subprocess.Popen, seconds: float = 25) -> None:
+def wait_for(url: str, process: subprocess.Popen | None, seconds: float = 40) -> None:
     deadline = time.time() + seconds
     while time.time() < deadline:
         try:
@@ -138,7 +138,7 @@ def wait_for(url: str, process: subprocess.Popen, seconds: float = 25) -> None:
                 if response.status == 200:
                     return
         except Exception:
-            if process.poll() is not None:
+            if process is not None and process.poll() is not None:
                 raise SystemExit(f"server exited: {url}")
             time.sleep(0.1)
     raise SystemExit(f"server did not answer: {url}")
@@ -147,23 +147,29 @@ def wait_for(url: str, process: subprocess.Popen, seconds: float = 25) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--site-url", default="", help="public site URL for the end card")
+    parser.add_argument("--record-url", default="", help="record the deployed site instead of the local demo")
     parser.add_argument("--out", default="demo/windward-demo-1080p.webm")
     args = parser.parse_args()
 
     if not shutil.which(NODE):
         raise SystemExit("node is not available")
     OUT_DIR.mkdir(exist_ok=True)
-    deck_port, office_port = free_port(), free_port()
-    deck = subprocess.Popen(
-        [NODE, "tools/serve_site.mjs", ".", "--port", str(deck_port), "--open-as", "127.0.0.1"],
-        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
-    )
-    office = subprocess.Popen(
-        [NODE, "tools/serve_site.mjs", "airspace-office", "--port", str(office_port), "--open-as", "localhost"],
-        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
-    )
-    deck_url = f"http://127.0.0.1:{deck_port}/"
-    office_url = f"http://localhost:{office_port}/"
+    deck = office = None
+    if args.record_url:
+        deck_url = args.record_url.rstrip("/") + "/"
+        office_url = deck_url + "airspace-office/"
+    else:
+        deck_port, office_port = free_port(), free_port()
+        deck = subprocess.Popen(
+            [NODE, "tools/serve_site.mjs", ".", "--port", str(deck_port), "--open-as", "127.0.0.1"],
+            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+        )
+        office = subprocess.Popen(
+            [NODE, "tools/serve_site.mjs", "airspace-office", "--port", str(office_port), "--open-as", "localhost"],
+            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
+        )
+        deck_url = f"http://127.0.0.1:{deck_port}/"
+        office_url = f"http://localhost:{office_port}/"
     site_label = args.site_url or deck_url
     peer_label = (args.site_url.rstrip("/") + "/airspace-office/") if args.site_url else office_url
     video_dir = OUT_DIR / "raw"
@@ -172,8 +178,12 @@ def main() -> int:
 
     errors: list[str] = []
     try:
-        wait_for(deck_url, deck)
-        wait_for(f"http://127.0.0.1:{office_port}/agent-manifest.json", office)
+        if deck is not None:
+            wait_for(deck_url, deck)
+            wait_for(f"http://127.0.0.1:{office_port}/agent-manifest.json", office)
+        else:
+            wait_for(deck_url, None)
+            wait_for(f"{office_url}agent-manifest.json", None)
         with sync_playwright() as p:
             browser = p.chromium.launch()
             context = browser.new_context(
@@ -319,8 +329,9 @@ def main() -> int:
             browser.close()
             raw = Path(video.path()) if video else None
     finally:
-        deck.terminate()
-        office.terminate()
+        for process in (deck, office):
+            if process is not None:
+                process.terminate()
 
     if not raw or not raw.exists():
         raise SystemExit("no video was written")

@@ -152,7 +152,9 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 .button-primary { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
 .button-primary:hover { background: #026b87; color: #fff; }
 .button-small { padding: 5px 12px; font-size: 0.83rem; }
-.plan-message { min-height: 1.4em; margin: 12px 0 0; font-size: 0.9rem; color: var(--danger-ink); }
+.plan-message { min-height: 1.4em; margin: 12px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.plan-message.is-error { color: var(--danger-ink); }
+.plan-message.is-ok { color: var(--ok-ink); font-weight: 600; }
 .plan-message:empty { min-height: 0; }
 
 .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }

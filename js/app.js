@@ -197,19 +197,27 @@ export class App {
     return evaluation;
   }
 
+  /** Write the planner's message line; say whether it reports a refusal or a filed clearance. */
+  setMessage(text, kind = "info") {
+    const line = this.elements["plan-message"];
+    line.textContent = text;
+    line.classList.toggle("is-error", kind === "error");
+    line.classList.toggle("is-ok", kind === "ok");
+  }
+
   /** Evaluate a plan from the form, showing refusals in the page's own message. */
   evaluateFromForm() {
-    this.elements["plan-message"].textContent = "";
+    this.setMessage("");
     this.check();
   }
 
   /** Ask for clearance from the form: one evaluation, then the site's check. */
   requestFromForm() {
-    this.elements["plan-message"].textContent = "";
+    this.setMessage("");
     const plan = this.readForm();
     const check = this.checkClearance({ ...plan, expectedVersion: this.version, acknowledgeCautions: true });
     if (!check.ok) {
-      this.elements["plan-message"].textContent = check.reason;
+      this.setMessage(check.reason, "error");
       return null;
     }
     return this.requestClearance({ ...plan, expectedVersion: this.version, acknowledgeCautions: true });
@@ -217,10 +225,10 @@ export class App {
 
   /** A write: put a plan in the planner and show its check, undoing nothing. */
   fillPlan(args) {
-    this.elements["plan-message"].textContent = "";
+    this.setMessage("");
     const evaluation = this.evaluatePlan(args);
     if (!evaluation.ok) {
-      this.elements["plan-message"].textContent = evaluation.reason;
+      this.setMessage(evaluation.reason, "error");
       return { ok: false, reason: evaluation.reason, field: evaluation.field };
     }
     this.writeForm(evaluation.plan);
@@ -282,10 +290,10 @@ export class App {
    * written, and it gets a code the visitor can quote.
    */
   requestClearance(args) {
-    this.elements["plan-message"].textContent = "";
+    this.setMessage("");
     const check = this.checkClearance(args);
     if (!check.ok) {
-      this.elements["plan-message"].textContent = check.reason;
+      this.setMessage(check.reason, "error");
       return { ok: false, reason: check.reason, field: check.field };
     }
     const evaluation = check.evaluation;
@@ -323,7 +331,7 @@ export class App {
     this.show(evaluation, "filed");
     this.showClearances();
     this.version += 1;
-    this.elements["plan-message"].textContent = `Clearance ${record.code} filed for ${windowLabel(record)}. The site keeps it in this tab.`;
+    this.setMessage(`Clearance ${record.code} filed for ${windowLabel(record)}. The site keeps it in this tab.`, "ok");
     return {
       ok: true,
       clearance: record,
