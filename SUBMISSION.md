@@ -18,10 +18,12 @@ after the visitor agrees.
 
 ## Try it
 
-- **Live site:** `<PUBLIC SITE URL>` — for example `https://<user>.github.io/<repo>/`
-- **Airspace office (second agent site):** `<PUBLIC PEER URL>` — `https://<user>.github.io/<repo>/airspace-office/`
-- **Video (under two minutes, entrant narrating):** `<YOUTUBE URL>`
-- **Source:** `<PUBLIC REPO URL>` (MIT; runtime is Apache 2.0)
+- **Live site:** https://jin010511.github.io/Windward-flight-deck/
+- **Airspace office (second agent site):** https://jin010511.github.io/Windward-flight-deck/airspace-office/
+- **Video (under two minutes, entrant narrating):** `<YOUTUBE URL>` — the recorded cut is
+  `demo/windward-demo-1080p.mp4` (1:26, 1080p, silent with captions); the entrant's own voice is laid
+  over it following `docs/DEMO-SCRIPT-VOICE.md`, then it goes to YouTube as Public.
+- **Source:** https://github.com/jin010511/Windward-flight-deck (MIT; runtime is Apache 2.0)
 
 ## Inspiration
 
@@ -153,7 +155,7 @@ pytest, GitHub Pages (deployment target).
 | Website URL | `<PUBLIC SITE URL>` |
 | Video demo URL | `<YOUTUBE URL>` (under 2 minutes, browser footage, entrant speaking) |
 | Code repository | `<PUBLIC REPO URL>` |
-| Screenshots | `screenshots/console.png`, `screenshots/clearance.png`, `screenshots/consent.png`, `screenshots/trace.png`, `screenshots/office.png` |
+| Screenshots | `screenshots/console.png`, `screenshots/checks.png`, `screenshots/clearance.png`, `screenshots/trace.png`, `screenshots/office.png`, `screenshots/assistant.png`, `screenshots/phone.png` (regenerated from the live site with `python3 tools/screenshots.py`) |
 | Text description | The "What it does" and "How it is built" sections above |
 | Otari account email (optional) | Only if an Otari key was used: `jin010511@naver.com` |
 

@@ -8,6 +8,9 @@ visitor's model key, calls the page's own functions as tools, and asks a second 
 Built for the **Open Agentic Web Challenge** (Cognizant, with MIT NANDA, Mozilla, AWS) to the
 [Minimum Viable Specification for a Worldwide Agentic Web](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md), MVP Profile 0.3.
 
+**Live:** <https://jin010511.github.io/Windward-flight-deck/> — the airspace office is published at
+[`/airspace-office/`](https://jin010511.github.io/Windward-flight-deck/airspace-office/).
+
 **Sample data only.** Zones, aircraft, crew, forecasts, notices and clearances are synthetic and
 deterministic. Nothing here is real weather, real airspace or a real clearance.
 
