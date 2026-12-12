@@ -26,12 +26,12 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081"
+    "https://jin010511.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the Grayhaven Airspace Office in allowed_peers, after the visitor agrees on the consent card."
+    "note": "Calls only the Grayhaven Airspace Office at https://jin010511.github.io, after the visitor agrees on the consent card."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

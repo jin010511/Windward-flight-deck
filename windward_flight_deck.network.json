@@ -18,7 +18,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/grayhaven_airspace": "Grayhaven Airspace Office"
+    "https://jin010511.github.io/Windward-flight-deck/airspace-office/grayhaven_airspace": "Grayhaven Airspace Office"
   },
   "commondefs": {
     "replacement_strings": {
@@ -68,9 +68,9 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant check airspace notices. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\n{partner_rules}\nHow to work:\n- Ask the Grayhaven Airspace Office with the grayhaven_airspace tool. Give it the zone id, the date and the time window in one short sentence: no names, emails, phone numbers or clearance codes.\n- Return one short answer: open, restricted or closed, the notice id and hours, and the zone, date and window you asked about.\n- If the call is declined, skipped or fails, say that plainly and do not guess a status.\n",
+      "instructions": "\nYou help the {site_name} assistant check airspace notices. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\n{partner_rules}\nHow to work:\n- Ask the Grayhaven Airspace Office with the Windward_flight_deck_airspace_office_grayhaven_airspace tool. Give it the zone id, the date and the time window in one short sentence: no names, emails, phone numbers or clearance codes.\n- Return one short answer: open, restricted or closed, the notice id and hours, and the zone, date and window you asked about.\n- If the call is declined, skipped or fails, say that plainly and do not guess a status.\n",
       "tools": [
-        "http://localhost:8081/grayhaven_airspace"
+        "https://jin010511.github.io/Windward-flight-deck/airspace-office/grayhaven_airspace"
       ]
     }
   ]
